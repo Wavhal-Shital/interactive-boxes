@@ -1,0 +1,14 @@
+// Select all boxes
+const boxes = document.querySelectorAll('.box');
+
+boxes.forEach(box => {
+  box.addEventListener('click', () => {
+    // Collapse other boxes
+    boxes.forEach(b => {
+      if (b !== box) b.classList.remove('active');
+    });
+
+    // Toggle clicked box
+    box.classList.toggle('active');
+  });
+});
